@@ -7,6 +7,7 @@ on:
     - cron: '23 5 * * *'
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -104,6 +105,39 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for the uploaded gallery to become available
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request
+          url = ('https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY']
+                 + '/actions/runs/' + os.environ['GITHUB_RUN_ID'] + '/artifacts?per_page=100')
+          for attempt in range(12):
+              request = urllib.request.Request(url, headers={
+                  'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                  'Accept': 'application/vnd.github+json',
+              })
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      artifacts = json.load(response).get('artifacts', [])
+                  matches = [a for a in artifacts if a['name'] == os.environ['ARTIFACT_NAME']
+                             and not a.get('expired')]
+                  if len(matches) == 1:
+                      print('Gallery upload is available for deployment.')
+                      break
+                  if len(matches) > 1:
+                      sys.exit('Duplicate gallery uploads found; keeping the current website.')
+              except (OSError, ValueError):
+                  pass
+              if attempt == 11:
+                  sys.exit('Gallery upload is not available yet; keeping the current website.')
+              time.sleep(5)
+          PY
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
