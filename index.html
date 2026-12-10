@@ -12,6 +12,29 @@
 .recommendation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.recommendation{margin:0;border-top:2px solid var(--blue);padding:24px 0 0;display:flex;flex-direction:column}.recommendation blockquote{margin:0 0 26px;font:21px/1.55 Georgia,serif}.recommendation figcaption{margin-top:auto;font-size:12px;color:var(--muted)}.recommendation figcaption strong{display:block;font:650 14px/1.6 system-ui,sans-serif;color:var(--ink)}.recommendation figcaption span{display:block}.recommendations-source{display:inline-block;margin-top:28px;font-size:14px}@media(max-width:800px){.recommendation-grid{grid-template-columns:1fr;gap:30px}.recommendation blockquote{font-size:21px;margin-bottom:18px}}
 .recommendation blockquote p{margin:0}.recommendation blockquote p+p{margin-top:1em}
 #recommendations{padding-top:var(--section-space);padding-bottom:var(--section-space)}
+
+/* Use the original product artwork with the portfolio's olive palette. */
+#toolkits .toolkit-product {
+  grid-template-columns: clamp(76px, 13vw, 140px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 32px);
+}
+.toolkit-icon {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--ink);
+  filter: grayscale(1) sepia(.85) hue-rotate(44deg) saturate(.85);
+}
+.toolkit-product h3 { margin-top: 0; }
+.toolkit-product .actions { margin-top: 20px; }
+.toolkit-product .button { border-radius: 10px; box-shadow: none; }
+@media (max-width: 480px) {
+  #toolkits .toolkit-product { grid-template-columns: 64px minmax(0, 1fr); }
+  .toolkit-product h3 { font-size: 25px; }
+}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="wordmark" href="#">Paul Fores<span>.</span></a><div class="links"><a href="#work">Selected work</a><a href="#toolkits">Toolkits</a><a href="#about">About</a><a href="photography.html">Photography</a><a href="#contact">Get in touch ↗</a></div><div class="social-links" aria-label="Contact and profiles">
 <a href="mailto:paulfores@gmail.com" aria-label="Email me" title="Email me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
@@ -28,10 +51,10 @@
 <section id="toolkits" class="wrap" aria-labelledby="toolkits-heading">
   <div class="section-head">
     <h2 id="toolkits-heading">Toolkits &amp; playbooks</h2>
-    <p>Practical resources for teams using AI in their day-to-day work.</p>
+    <p>Practical resources for Salesforce releases, AI governance and customer operations.</p>
   </div>
-  <article class="case">
-    <span class="label">Digital download</span>
+  <article class="case toolkit-product">
+    <img class="toolkit-icon" src="assets/toolkits/communication-governance.webp" alt="" width="256" height="256" loading="lazy">
     <div>
       <h3>AI Communication Governance Playbooks</h3>
       <p>Turn your approved policies into a playbook for AI-assisted email, marketing and customer communications. Define what AI can draft, what requires human approval and when to escalate.</p>
@@ -39,8 +62,8 @@
       <div class="actions"><a class="button button--gumroad" href="https://forespaul.gumroad.com/l/radqbn">Buy on Gumroad · £9.99 ↗</a></div>
     </div>
   </article>
-  <article class="case">
-    <span class="label">Digital download</span>
+  <article class="case toolkit-product">
+    <img class="toolkit-icon" src="assets/toolkits/contact-centres.webp" alt="" width="256" height="256" loading="lazy">
     <div>
       <h3>Customer Service &amp; Contact Centres Playbook</h3>
       <p>Build a playbook for AI-assisted contact centre replies using your own policies, approval limits and escalation routes. Covers refunds and compensation, complaints, service disruption and third-party enquiries.</p>
@@ -48,13 +71,22 @@
       <div class="actions"><a class="button button--gumroad" href="https://forespaul.gumroad.com/l/pjwvo">Buy on Gumroad · £9.99 ↗</a></div>
     </div>
   </article>
-  <article class="case">
-    <span class="label">Digital download</span>
+  <article class="case toolkit-product">
+    <img class="toolkit-icon" src="assets/toolkits/salesforce-release.webp" alt="" width="256" height="256" loading="lazy">
     <div>
       <h3>Salesforce Release Assurance Toolkit</h3>
       <p>Review deployment evidence, UAT and approvals before making a go/no-go decision. Plan production smoke checks, stop criteria and recovery for changes to Flow, Apex, permissions, integrations and routing.</p>
       <p>Includes a release record, reusable AI review prompt, quick-start guide, five fictional test scenarios and a separate answer key.</p>
       <div class="actions"><a class="button button--gumroad" href="https://forespaul.gumroad.com/l/jecgbe">Buy on Gumroad · £9.99 ↗</a></div>
+    </div>
+  </article>
+  <article class="case toolkit-product">
+    <img class="toolkit-icon" src="assets/toolkits/agent-governance.webp" alt="" width="256" height="256" loading="lazy">
+    <div>
+      <h3>AI Agent Governance Toolkit</h3>
+      <p>Review what an AI agent is authorised to do before it accesses data, makes a change or triggers a workflow. Assess proposed actions against policies, delegated authority and human approval requirements.</p>
+      <p>Includes a 17-sheet Excel workbook, a reusable AI reviewer prompt, a quick-start guide and a worked example. Use the workbook to record the evidence, recommendation and follow-up for the accountable owner.</p>
+      <div class="actions"><a class="button" href="https://payhip.com/b/NfLph">Buy on Payhip · £9.99 ↗</a></div>
     </div>
   </article>
 </section>
